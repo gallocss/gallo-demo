@@ -31,10 +31,11 @@
     <a href="#disclosure">Disclosure</a>
     <a href="#dialog">Dialog</a>
     <a href="#media">Media</a>
+    <a href="https://github.com/gallocss/gallo" target="_blank">GitHub ↗</a>
     <span class="theme-switcher">
-      <button type="button" class="secondary" onclick="setTheme('gallo')">Gallo</button>
-      <button type="button" onclick="setTheme('light')">Light</button>
-      <button type="button" class="secondary" onclick="setTheme('dark')">Dark</button>
+      <button type="button" onclick="setTheme('light', this)">Light</button>
+      <button type="button" class="secondary" onclick="setTheme('dark', this)">Dark</button>
+      <button type="button" class="secondary" onclick="setTheme('gallo', this)">Gallo</button>
     </span>
   </nav>
 </header>
@@ -352,17 +353,18 @@ nothing to commit, working tree clean</code></pre>
 </footer>
 
 <script>
-  function setTheme(theme) {
+  function setTheme(theme, el) {
     document.documentElement.dataset.theme = theme;
     document.querySelectorAll('.theme-switcher button').forEach(btn => {
       btn.className = 'secondary';
     });
-    event.target.className = '';
+    if (el) el.className = '';
   }
 
   // auto-detect system preference on load
   if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
-    setTheme('dark');
+    const btn = document.querySelector('.theme-switcher button:nth-child(2)');
+    setTheme('dark', btn);
   }
 </script>
 
