@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gallo CSS — Demo</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@gallocss/gallo/gallo.min.css" />
+  <style>
+    .theme-switcher {
+      margin-inline-start: auto;
+      display: flex;
+      gap: 0.5rem;
+    }
+    .theme-switcher button {
+      margin-block-end: 0;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <span class="brand">Gallo CSS</span>
+    <a href="#typography">Typography</a>
+    <a href="#inline">Inline</a>
+    <a href="#code">Code</a>
+    <a href="#mono">Mono</a>
+    <a href="#lists">Lists</a>
+    <a href="#forms">Forms</a>
+    <a href="#table">Table</a>
+    <a href="#disclosure">Disclosure</a>
+    <a href="#dialog">Dialog</a>
+    <a href="#media">Media</a>
+    <span class="theme-switcher">
+      <button type="button" class="secondary" onclick="setTheme('gallo')">Gallo</button>
+      <button type="button" onclick="setTheme('light')">Light</button>
+      <button type="button" class="secondary" onclick="setTheme('dark')">Dark</button>
+    </span>
+  </nav>
+</header>
+
+<main>
+
+  <section id="typography">
+    <h1>Gallo CSS — A classless framework</h1>
+    <p>
+      Write semantic HTML. Get beautiful results. No class names, no
+      configuration, no build steps required, just drop in the Gallo 🐓
+    </p>
+
+    <h2>Heading 2 — Jumps over the lazy dog</h2>
+    <h3>Heading 3 — Pack my box with five dozen</h3>
+    <h4>Heading 4 — Liquor jugs</h4>
+    <h5>Heading 5 — Subheading in italics</h5>
+    <h6>Heading 6 — Smallest heading</h6>
+
+    <p>
+      Paragraph — Lorem ipsum dolor sit amet, consectetur adipiscing
+      elit. Sed do eiusmod tempor incididunt ut labore et dolore magna
+      aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco
+      laboris nisi ut aliquip ex ea commodo consequat.
+    </p>
+
+    <blockquote>
+      <p>The measure of intelligence is the ability to change.</p>
+      <p>
+        Imagination is more important than knowledge. Knowledge is
+        limited. Imagination encircles the world.
+      </p>
+      <cite>Albert Einstein</cite>
+    </blockquote>
+  </section>
+
+  <hr />
+
+  <section id="inline">
+    <h2>Inline Text</h2>
+    <p>
+      This is how a <a href="#">link</a> looks inline with text, and
+      here is one that has been <a href="#">visited</a>.
+    </p>
+    <p>
+      <strong>Bold and strong text</strong> alongside
+      <em>emphasized and italic text</em> sit naturally within a paragraph.
+    </p>
+    <p>
+      <small>Small muted helper text</small> and
+      <mark>highlighted mark text</mark> for calling out details.
+    </p>
+    <p>
+      <abbr title="Cascading Style Sheets">CSS</abbr> abbreviations get
+      a dotted underline and a help cursor. Superscripts like E = mc<sup>2</sup>
+      and subscripts like H<sub>2</sub>O also render correctly.
+    </p>
+    <p class="muted">
+      This paragraph uses the <code>.muted</code> utility class to
+      reduce text emphasis — useful for helper text, timestamps, or secondary captions.
+    </p>
+  </section>
+
+  <hr />
+
+  <section id="code">
+    <h2>Code</h2>
+    <p>
+      Inline <code>code</code> and keyboard shortcuts like
+      <kbd>⌘ K</kbd> are styled distinctly from the surrounding text.
+    </p>
+    <pre><code>const greet = (name) => `Hello, ${name}!`;
+console.log(greet("world")); // Hello, world!</code></pre>
+  </section>
+
+  <hr />
+
+  <section id="mono">
+    <h2>Monospace</h2>
+    <p>
+      The <code>--g-mono</code> token applies to <code>code</code>,
+      <kbd>kbd</kbd>, and <samp>samp</samp> elements. Use
+      <samp>samp</samp> for sample output from a program or system.
+    </p>
+    <pre><code>$ git status
+On branch main
+Your branch is up to date with 'origin/main'.
+
+nothing to commit, working tree clean</code></pre>
+    <p>
+      Running <code>npm run build</code> produced:
+      <samp>dist/index.html 1.23 kB │ gzip: 0.61 kB</samp>
+    </p>
+    <p>
+      Press <kbd>⌘</kbd> + <kbd>Shift</kbd> + <kbd>P</kbd> to open the command palette.
+    </p>
+  </section>
+
+  <hr />
+
+  <section id="lists">
+    <h2>Lists</h2>
+    <ul>
+      <li>Unordered list item one</li>
+      <li>Unordered list item two</li>
+      <li>Unordered list item three</li>
+    </ul>
+    <ol>
+      <li>Ordered list item one</li>
+      <li>Ordered list item two</li>
+      <li>Ordered list item three</li>
+    </ol>
+    <dl>
+      <dt>Definition term</dt>
+      <dd>The description or explanation of the term above.</dd>
+      <dt>Another term</dt>
+      <dd>Another description for the second term.</dd>
+    </dl>
+  </section>
+
+  <hr />
+
+  <section id="forms">
+    <h2>Forms</h2>
+    <form onsubmit="return false;">
+      <fieldset>
+        <legend>Account Details</legend>
+        <label for="full-name">Full name</label>
+        <input type="text" id="full-name" placeholder="Jane Doe" />
+        <label for="email">Email address</label>
+        <input type="email" id="email" placeholder="jane@example.com" />
+        <label for="bio">Bio</label>
+        <textarea id="bio" placeholder="Tell us about yourself…"></textarea>
+        <label for="country">Country</label>
+        <select id="country">
+          <option value="">Select a country…</option>
+          <option value="in">India</option>
+          <option value="us">United States</option>
+          <option value="gb">United Kingdom</option>
+          <option value="de">Germany</option>
+        </select>
+        <label>
+          <input type="checkbox" /> I agree to the terms and conditions
+        </label>
+        <label>
+          <input type="radio" name="plan" value="free" /> Free plan
+        </label>
+        <label>
+          <input type="radio" name="plan" value="pro" /> Pro plan
+        </label>
+      </fieldset>
+      <button type="submit">Create account</button>
+      <button type="button" class="secondary">Cancel</button>
+      <button type="button" class="danger">Delete account</button>
+      <button type="button" disabled>Disabled</button>
+    </form>
+
+    <fieldset>
+      <legend>Disabled State</legend>
+      <label for="dis-text">Text input</label>
+      <input type="text" id="dis-text" placeholder="Not editable" disabled />
+      <label for="dis-select">Select</label>
+      <select id="dis-select" disabled>
+        <option>Not selectable</option>
+      </select>
+      <label for="dis-area">Textarea</label>
+      <textarea id="dis-area" placeholder="Not editable" disabled></textarea>
+    </fieldset>
+
+    <fieldset>
+      <legend>Other Inputs</legend>
+      <label for="file-upload">File upload</label>
+      <input type="file" id="file-upload" />
+      <input type="submit" value="input[type=submit]" />
+      <input type="reset" value="input[type=reset]" />
+    </fieldset>
+  </section>
+
+  <hr />
+
+  <section id="table">
+    <h2>Table</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Company</th>
+          <th>Contact</th>
+          <th>Country</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Alfreds Futterkiste</td>
+          <td>Maria Anders</td>
+          <td>Germany</td>
+        </tr>
+        <tr>
+          <td>Centro comercial Moctezuma</td>
+          <td>Francisco Chang</td>
+          <td>Mexico</td>
+        </tr>
+        <tr>
+          <td>Ernst Handel</td>
+          <td>Roland Mendel</td>
+          <td>Austria</td>
+        </tr>
+        <tr>
+          <td>Island Trading</td>
+          <td>Helen Bennett</td>
+          <td>UK</td>
+        </tr>
+        <tr>
+          <td>Laughing Bacchus Winecellars</td>
+          <td>Yoshi Tannamuri</td>
+          <td>Canada</td>
+        </tr>
+        <tr>
+          <td>Magazzini Alimentari Riuniti</td>
+          <td>Giovanni Rovelli</td>
+          <td>Italy</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <hr />
+
+  <section id="disclosure">
+    <h2>Disclosure</h2>
+    <details>
+      <summary>What is Gallo CSS?</summary>
+      <p>
+        Gallo is a classless CSS framework that styles raw HTML elements
+        with no class names required. Just drop in the stylesheet and your content looks great.
+      </p>
+    </details>
+    <details>
+      <summary>How do I use it?</summary>
+      <p>
+        Link the stylesheet and write semantic HTML. No additional class
+        names, build tools, or configuration required.
+      </p>
+    </details>
+    <details open>
+      <summary>What elements are supported?</summary>
+      <p>
+        All standard HTML5 elements: headings, paragraphs, lists, forms,
+        tables, media, code blocks, blockquotes, and more. See each section on this page for a live demo.
+      </p>
+    </details>
+  </section>
+
+  <hr />
+
+  <section id="dialog">
+    <h2>Dialog</h2>
+    <p>
+      The <code>dialog</code> element renders with a styled surface,
+      shadow, and a blurred backdrop. Use <code>.showModal()</code> to open it as a true modal.
+    </p>
+    <button type="button" onclick="document.getElementById('demo-dialog').showModal()">
+      Open dialog
+    </button>
+
+    <dialog id="demo-dialog">
+      <h2>Confirm action</h2>
+      <p>
+        This is the dialog body. It sits above the blurred backdrop and
+        inherits all surface, border, and shadow tokens from the active theme.
+      </p>
+      <p>Are you sure you want to continue? This action cannot be undone.</p>
+      <form method="dialog">
+        <button type="submit">Confirm</button>
+        <button type="button" class="secondary" onclick="document.getElementById('demo-dialog').close()">
+          Cancel
+        </button>
+      </form>
+    </dialog>
+  </section>
+
+  <hr />
+
+  <section id="progress">
+    <h2>Progress</h2>
+    <label for="p1">Uploading…</label>
+    <progress id="p1" value="65" max="100"></progress>
+    <label for="p2">Processing…</label>
+    <progress id="p2" value="30" max="100"></progress>
+    <label for="p3">Complete</label>
+    <progress id="p3" value="100" max="100"></progress>
+  </section>
+
+  <hr />
+
+  <section id="media">
+    <h2>Media</h2>
+    <figure>
+      <img
+        src="https://picsum.photos/seed/NWbJM2B/640/480"
+        alt="A sample landscape photo from Lorem Picsum."
+      />
+      <figcaption>
+        Figure caption — a sample landscape from Lorem Picsum.
+      </figcaption>
+    </figure>
+  </section>
+
+</main>
+
+<footer>
+  <p>
+    Gallo CSS — a classless framework for beautiful semantic HTML.
+    Released under the MIT licence.
+  </p>
+</footer>
+
+<script>
+  function setTheme(theme) {
+    document.documentElement.dataset.theme = theme;
+    document.querySelectorAll('.theme-switcher button').forEach(btn => {
+      btn.className = 'secondary';
+    });
+    event.target.className = '';
+  }
+
+  // auto-detect system preference on load
+  if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+    setTheme('dark');
+  }
+</script>
+
+</body>
+</html>
